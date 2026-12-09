@@ -344,6 +344,23 @@ function DashboardPage() {
               </form>
             </div>
 
+            {/* Host Club Event Builder Card */}
+            <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-ink-dim mb-1">Community Events</p>
+                <h2 className="font-display text-2xl text-ink mb-1">Host a chapter event or workshop</h2>
+                <p className="text-sm text-ink-soft">Launch RSVP pages, QR check-in booths, and verifiable certificates for {club.proposed_name}.</p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <a href={`https://events.zuup.dev/builder?club=${encodeURIComponent(club.slug)}`} target="_blank" rel="noreferrer" className="h-11 px-5 rounded-full bg-lime text-white text-sm font-semibold inline-flex items-center hover:opacity-90">
+                  Open Event Builder
+                </a>
+                <a href="https://events.zuup.dev/scan" target="_blank" rel="noreferrer" className="h-11 px-5 rounded-full border border-white/15 text-ink text-sm font-medium inline-flex items-center hover:bg-white/5">
+                  Volunteer Scanner
+                </a>
+              </div>
+            </div>
+
             {/* Letter Generator */}
             <div className="mt-8 rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
               <p className="text-[11px] uppercase tracking-[0.2em] text-ink-dim mb-1">Tools</p>

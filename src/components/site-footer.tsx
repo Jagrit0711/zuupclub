@@ -53,7 +53,7 @@ export function SiteFooter() {
           ]}/>
           <FooterCol title="Ecosystem" links={[
             { href: "https://zuup.dev", label: "Main site" },
-            { href: "https://zuup.dev/events", label: "Events" },
+            { href: "https://events.zuup.dev", label: "Events & Passes" },
             { href: "https://join.zuup.dev", label: "Slack Community" },
             { href: "https://zuup.dev/privacy", label: "Privacy Policy" },
           ]}/>

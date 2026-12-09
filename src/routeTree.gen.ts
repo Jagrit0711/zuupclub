@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as CallbackRouteImport } from './routes/callback'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ApplyRouteImport } from './routes/apply'
@@ -21,6 +22,11 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 const JoinRoute = JoinRouteImport.update({
   id: '/join',
   path: '/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CallbackRoute = CallbackRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/apply': typeof ApplyRoute
   '/auth': typeof AuthRoute
   '/callback': typeof CallbackRoute
+  '/events': typeof EventsRoute
   '/join': typeof JoinRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByTo {
   '/apply': typeof ApplyRoute
   '/auth': typeof AuthRoute
   '/callback': typeof CallbackRoute
+  '/events': typeof EventsRoute
   '/join': typeof JoinRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   '/apply': typeof ApplyRoute
   '/auth': typeof AuthRoute
   '/callback': typeof CallbackRoute
+  '/events': typeof EventsRoute
   '/join': typeof JoinRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -90,9 +99,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/apply' | '/auth' | '/callback' | '/join' | '/admin' | '/dashboard'
+    | '/'
+    | '/apply'
+    | '/auth'
+    | '/callback'
+    | '/events'
+    | '/join'
+    | '/admin'
+    | '/dashboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/auth' | '/callback' | '/join' | '/admin' | '/dashboard'
+  to:
+    | '/'
+    | '/apply'
+    | '/auth'
+    | '/callback'
+    | '/events'
+    | '/join'
+    | '/admin'
+    | '/dashboard'
   id:
     | '__root__'
     | '/'
@@ -100,6 +124,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/auth'
     | '/callback'
+    | '/events'
     | '/join'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
@@ -111,6 +136,7 @@ export interface RootRouteChildren {
   ApplyRoute: typeof ApplyRoute
   AuthRoute: typeof AuthRoute
   CallbackRoute: typeof CallbackRoute
+  EventsRoute: typeof EventsRoute
   JoinRoute: typeof JoinRoute
 }
 
@@ -121,6 +147,13 @@ declare module '@tanstack/react-router' {
       path: '/join'
       fullPath: '/join'
       preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/callback': {
@@ -194,6 +227,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApplyRoute: ApplyRoute,
   AuthRoute: AuthRoute,
   CallbackRoute: CallbackRoute,
+  EventsRoute: EventsRoute,
   JoinRoute: JoinRoute,
 }
 export const routeTree = rootRouteImport

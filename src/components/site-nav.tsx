@@ -31,20 +31,20 @@ export function SiteNav() {
           <img src="/brand/zuup-white.png" alt="" className="h-6 w-auto" />
         </Link>
         <NavItem to="/" label="Home" />
-        <NavItem to="/#how" label="How" />
+        <NavItem to="/events" label="Events" />
         <NavItem to="/#perks" label="Perks" />
         <NavItem to="/apply" label="Apply" />
         {user ? (
           <Link
             to="/dashboard"
-            className="ml-1 h-9 px-4 rounded-full bg-lime text-black text-[13px] font-semibold flex items-center transition-transform hover:scale-[1.04] active:scale-[0.97]"
+            className="ml-1 h-9 px-4 rounded-full bg-lime text-white text-[13px] font-semibold flex items-center transition-transform hover:scale-[1.04] active:scale-[0.97]"
           >
             Dashboard
           </Link>
         ) : (
           <Link
             to="/join"
-            className="ml-1 h-9 px-4 rounded-full bg-lime text-black text-[13px] font-semibold flex items-center transition-transform hover:scale-[1.04] active:scale-[0.97]"
+            className="ml-1 h-9 px-4 rounded-full bg-lime text-white text-[13px] font-semibold flex items-center transition-transform hover:scale-[1.04] active:scale-[0.97]"
           >
             Join a waitlist
           </Link>
